@@ -54,7 +54,9 @@ namespace CudaRasterizer
 			float* depth,
 			bool antialiasing,
 			int* radii = nullptr,
-			bool debug = false);
+			bool debug = false,
+		    bool orthographic = false
+		);
 
 		static void backward(
 			const int P, int D, int M, int R, int B,

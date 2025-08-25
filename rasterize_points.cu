@@ -71,7 +71,8 @@ RasterizeGaussiansCUDA(
 	const torch::Tensor& campos,
 	const bool prefiltered,
 	const bool antialiasing,
-	const bool debug)
+	const bool debug,
+    const bool orthographic)
 {
   if (means3D.ndimension() != 2 || means3D.size(1) != 3) {
     AT_ERROR("means3D must have dimensions (num_points, 3)");
@@ -136,7 +137,8 @@ RasterizeGaussiansCUDA(
 		out_invdepth.contiguous().data<float>(),
 		antialiasing,
 		radii.contiguous().data<int>(),
-		debug);
+		debug,
+	    orthographic);
 		
 		rendered = std::get<0>(tup);
 		num_buckets = std::get<1>(tup);

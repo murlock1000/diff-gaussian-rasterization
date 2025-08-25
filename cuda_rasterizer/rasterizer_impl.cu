@@ -357,7 +357,8 @@ std::tuple<int,int> CudaRasterizer::Rasterizer::forward(
 	float* invdepth,
 	bool antialiasing,
 	int* radii,
-	bool debug)
+	bool debug,
+    bool orthographic)
 {
 	const float focal_y = height / (2.0f * tan_fovy);
 	const float focal_x = width / (2.0f * tan_fovx);
@@ -411,7 +412,8 @@ std::tuple<int,int> CudaRasterizer::Rasterizer::forward(
 		tile_grid,
 		geomState.tiles_touched,
 		prefiltered,
-		antialiasing
+		antialiasing,
+		orthographic
 	), debug)
 
 	// Compute prefix sum over full list of touched tile counts by Gaussians
